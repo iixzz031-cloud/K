@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مختبر كثيرات الحدود</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Amiri:wght@700&display=swap');
+:root{--navy:#172b4d;--blue:#4776a8;--sky:#eaf2fa;--cream:#fbfaf6;--gold:#c5a66a;--ink:#26364b;--muted:#718096;--line:#dce5ee}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f7f9fc,#edf3f8);font-family:'Cairo',sans-serif;color:var(--ink);min-height:100vh}
+header{background:linear-gradient(120deg,#172b4d,#31577d);color:white;padding:34px 20px 54px;text-align:center;position:relative;overflow:hidden}
+header:before,header:after{content:'∑  x²  π';position:absolute;color:#ffffff12;font:700 70px Georgia;transform:rotate(-15deg)}header:before{left:3%;top:5px}header:after{right:3%;bottom:0}
+.eyebrow{color:#e4d3ad;font-size:13px;letter-spacing:2px}h1{font-size:clamp(28px,5vw,42px);margin:8px 0;font-weight:800}.subtitle{color:#dbe7f2;margin:0;font-size:15px}
+main{max-width:980px;margin:-28px auto 50px;padding:0 16px;position:relative}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.tab{border:1px solid var(--line);background:white;color:var(--navy);border-radius:15px;padding:14px 8px;font:700 15px 'Cairo';cursor:pointer;box-shadow:0 5px 18px #233b5510;transition:.2s}
+.tab.active{background:var(--navy);color:white;border-color:var(--navy);transform:translateY(-2px)}
+.panel{background:white;border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,32px);box-shadow:0 12px 35px #233b550d}
+.section-title{display:flex;align-items:center;gap:12px;margin-bottom:6px}.symbol{width:45px;height:45px;border-radius:14px;background:var(--sky);color:var(--blue);display:grid;place-items:center;font:700 25px Georgia}
+h2{font-size:22px;margin:0;color:var(--navy)}.hint{color:var(--muted);font-size:13px;margin:4px 0 22px}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
+input,select{width:100%;border:1px solid #cfdbe7;border-radius:11px;padding:13px 14px;font:500 15px 'Cairo';color:var(--ink);background:#fcfdff;outline:none}
+input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #4776a81a}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.single{max-width:100%}
+button.run{margin-top:20px;background:var(--blue);color:white;border:0;border-radius:12px;padding:12px 25px;font:700 15px 'Cairo';cursor:pointer;box-shadow:0 5px 14px #4776a833}
+button.run:hover{background:var(--navy)}
+.result{display:none;margin-top:20px;padding:17px 19px;border-radius:14px;background:#f0f6fb;border:1px solid #d7e5f1}
+.result.show{display:block}.result small{display:block;color:var(--muted);margin-bottom:6px}.answer{font:700 23px Georgia,serif;color:var(--navy);direction:ltr;text-align:center;overflow-wrap:anywhere;padding:8px}
+.error{color:#a33;font-size:14px}
+.math-note{margin-top:20px;padding:14px 16px;background:#fbf8f0;border-right:3px solid var(--gold);border-radius:10px;color:#6d6049;font-size:13px}
+footer{text-align:center;color:#8291a2;font-size:12px;padding:0 16px 25px}
+.hidden{display:none}
+@media(max-width:600px){.fields{grid-template-columns:1fr}.tabs{gap:6px}.tab{font-size:12px;padding:12px 4px}.panel{border-radius:17px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">MATHEMATICS • ALGEBRA LAB</div>
+ <h1>مختبر كثيرات الحدود</h1>
+ <p class="subtitle">مساحة تفاعلية لاستكشاف العمليات الجبرية وفهمها بطريقة سهلة</p>
+</header>
+<main>
+ <nav class="tabs" aria-label="أقسام الصفحة">
+  <button class="tab active" data-panel="operations">∑ العمليات الحسابية</button>
+  <button class="tab" data-panel="factor">✦ تحليل كثيرات الحدود</button>
+  <button class="tab" data-panel="fraction">÷ الكسور الجبرية</button>
+ </nav>
+ <section class="panel" id="operations">
+  <div class="section-title"><div class="symbol">∑</div><h2>العمليات على كثيرات الحدود</h2></div>
+  <p class="hint">أدخلي كثيرتي حدود، ثم اختاري العملية المطلوبة.</p>
+  <div class="fields">
+   <div><label for="polyA">كثيرة الحدود الأولى (P(x))</label><input id="polyA" dir="ltr" placeholder="مثال: 2x^2 + 3x - 1" value="2x^2 + 3x - 1"></div>
+   <div><label for="polyB">كثيرة الحدود الثانية (Q(x))</label><input id="polyB" dir="ltr" placeholder="مثال: x^2 - x + 4" value="x^2 - x + 4"></div>
+  </div>
+  <label for="operation">نوع العملية</label>
+  <select id="operation"><option value="add">الجمع  P(x) + Q(x)</option><option value="sub">الطرح  P(x) − Q(x)</option><option value="mul">الضرب  P(x) × Q(x)</option><option value="div">القسمة  P(x) ÷ Q(x)</option></select>
+  <button class="run" onclick="calculateOperation()">احسبي الناتج ←</button>
+  <div class="result" id="opResult" aria-live="polite"></div>
+  <div class="math-note">تذكّري: نجمع أو نطرح الحدود المتشابهة، وعند الضرب نستخدم خاصية التوزيع، ثم نبسّط الناتج.</div>
+ </section>
+ <section class="panel hidden" id="factor">
+  <div class="section-title"><div class="symbol">✦</div><h2>تحليل كثيرات الحدود</h2></div>
+  <p class="hint">اكتبي كثيرة الحدود لتحويلها إلى حاصل ضرب عوامل أبسط.</p>
+  <div class="single"><label for="factorInput">كثيرة الحدود</label><input id="factorInput" dir="ltr" placeholder="مثال: x^2 - 5x + 6" value="x^2 - 5x + 6"></div>
+  <button class="run" onclick="calculateFactor()">حلّلي كثيرة الحدود ←</button>
+  <div class="result" id="factorResult" aria-live="polite"></div>
+  <div class="math-note">التحليل هو عكس عملية الضرب؛ فمثلًا: x² − 5x + 6 = (x − 2)(x − 3).</div>
+ </section>
+ <section class="panel hidden" id="fraction">
+  <div class="section-title"><div class="symbol">÷</div><h2>تبسيط الكسور الجبرية</h2></div>
+  <p class="hint">أدخلي البسط والمقام، وستظهر الصورة المبسطة للكسر.</p>
+  <div class="fields">
+   <div><label for="numerator">البسط</label><input id="numerator" dir="ltr" placeholder="مثال: x^2 - 9" value="x^2 - 9"></div>
+   <div><label for="denominator">المقام</label><input id="denominator" dir="ltr" placeholder="مثال: x^2 + 3x" value="x^2 + 3x"></div>
+  </div>
+  <button class="run" onclick="calculateFraction()">بسّطي الكسر ←</button>
+  <div class="result" id="fractionResult" aria-live="polite"></div>
+  <div class="math-note">نبسّط الكسر الجبري بتحليل البسط والمقام، ثم اختصار العوامل المشتركة، مع مراعاة أن المقام لا يساوي صفرًا.</div>
+ </section>
+</main>
+<footer>صُممت الصفحة لأغراض تعليمية — مختبر الجبر | Math Lab</footer>
+<script src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/all.min.js"></script>
+<script>
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b===btn));
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('hidden',p.id!==btn.dataset.panel));
+}));
+function show(id,html){const el=document.getElementById(id);el.innerHTML=html;el.classList.add('show')}
+function cleanInput(s){if(!s.trim())throw Error('يرجى إدخال تعبير رياضي أولًا.');return s.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/²/g,'^2').replace(/³/g,'^3')}
+function mathResult(expr){return nerdamer(expr).toString()}
+function calculateOperation(){
+ try{
+  const a=cleanInput(document.getElementById('polyA').value),b=cleanInput(document.getElementById('polyB').value),op=document.getElementById('operation').value;
+  const signs={add:`(${a})+(${b})`,sub:`(${a})-(${b})`,mul:`(${a})*(${b})`,div:`(${a})/(${b})`};
+  const result=mathResult(signs[op]);
+  show('opResult',`<small>الناتج المبسّط</small><div class="answer">${result}</div>`);
+ }catch(e){show('opResult',`<div class="error">${e.message||'تعذّر قراءة التعبير. تحققي من كتابة الرموز الرياضية.'}</div>`)}
+}
+function calculateFactor(){
+ try{const a=cleanInput(document.getElementById('factorInput').value);const result=nerdamer(`factor(${a})`).toString();show('factorResult',`<small>الصورة المُحلَّلة</small><div class="answer">${result}</div>`)}
+ catch(e){show('factorResult',`<div class="error">تعذّر تحليل التعبير. تحققي من صحة المدخلات.</div>`)}
+}
+function calculateFraction(){
+ try{
+  const n=cleanInput(document.getElementById('numerator').value),d=cleanInput(document.getElementById('denominator').value);
+  const result=nerdamer(`(${n})/(${d})`).toString();
+  show('fractionResult',`<small>الكسر بعد التبسيط</small><div class="answer">${result}</div><small style="text-align:center">يشترط أن تكون قيمة المقام الأصلي لا تساوي صفرًا.</small>`);
+ }catch(e){show('fractionResult',`<div class="error">تعذّر تبسيط الكسر. تحققي من المدخلات ومن أن المقام ليس صفرًا.</div>`)}
+}
+</script>
+</body>
+</html>
